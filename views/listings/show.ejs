@@ -1,4 +1,4 @@
-<% layout("/layouts/biolerplate") -%>
+<!-- <% layout("/layouts/biolerplate") -%>
 <script>
     const mapToken = "<%= process.env.MAP_TOKEN %>";
    const listing = <%- JSON.stringify(listing) %>;
@@ -127,4 +127,520 @@
     <div id="map"></div>
 </div>
 </div>
+<script src="/js/map.js"></script> -->
+
+
+<% layout("/layouts/biolerplate") -%>
+
+<script>
+    const mapToken = "<%= process.env.MAP_TOKEN %>";
+    const listing = <%- JSON.stringify(listing) %>;
+</script>
+
+<style>
+    /* Main Page */
+    .listing-page {
+        max-width: 1100px;
+        margin: 35px auto 60px;
+    }
+
+    .listing-heading {
+        font-size: 28px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 22px;
+        line-height: 1.4;
+    }
+
+    /* Listing Card */
+    .listing-card {
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        background: #fff;
+    }
+
+    .listing-image {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .listing-card .card-body {
+        padding: 30px;
+    }
+
+    .owner-text {
+        font-size: 15px;
+        color: #717171;
+        margin-bottom: 18px;
+    }
+
+    .owner-text strong {
+        color: #222;
+    }
+
+    .listing-description {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #555;
+        margin: 22px 0;
+        white-space: pre-line;
+    }
+
+    .listing-price {
+        font-size: 27px;
+        font-weight: 700;
+        color: #222;
+        margin: 22px 0;
+    }
+
+    .listing-price small {
+        font-size: 15px;
+        font-weight: 400;
+        color: #717171;
+    }
+
+    .listing-info {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 12px;
+    }
+
+    .listing-info strong {
+        color: #222;
+    }
+
+    /* Reserve Button */
+    .reserve-btn {
+        display: inline-block;
+        background-color: #ff385c;
+        color: white;
+        border: 1px solid #ff385c;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+
+    .reserve-btn:hover {
+        background-color: #d9003d;
+        border-color: #d9003d;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(255, 56, 92, 0.25);
+    }
+
+    /* Owner Buttons */
+    .owner-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .owner-actions .btn {
+        padding: 9px 22px;
+        border-radius: 8px;
+    }
+
+    /* Review Section */
+    .review-section {
+        margin-top: 55px;
+    }
+
+    .section-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 22px;
+    }
+
+    .review-form {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 35px;
+    }
+
+    .review-form .form-control {
+        border-radius: 9px;
+        padding: 12px;
+    }
+
+    .review-form .form-control:focus {
+        border-color: #ff385c;
+        box-shadow: 0 0 0 0.2rem rgba(255, 56, 92, 0.12);
+    }
+
+    /* Review Cards */
+    .review-card {
+        height: 100%;
+        border: 1px solid #eee;
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .review-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .review-card .card-body {
+        padding: 22px;
+    }
+
+    .review-card .card-title {
+        font-size: 17px;
+        font-weight: 650;
+        margin-bottom: 12px;
+    }
+
+    .review-comment {
+        color: #555;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    /* Map */
+    .map-section {
+        margin-top: 55px;
+    }
+
+    #map {
+        height: 420px;
+        width: 100%;
+        border-radius: 16px;
+        margin-top: 18px;
+        overflow: hidden;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .listing-page {
+            margin-top: 20px;
+        }
+
+        .listing-heading {
+            font-size: 23px;
+        }
+
+        .listing-image {
+            height: 280px;
+        }
+
+        .listing-card .card-body {
+            padding: 20px;
+        }
+
+        .listing-price {
+            font-size: 24px;
+        }
+
+        .section-heading {
+            font-size: 21px;
+        }
+
+        .review-form {
+            padding: 18px;
+        }
+
+        .owner-actions {
+            flex-wrap: wrap;
+        }
+
+        #map {
+            height: 320px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .listing-image {
+            height: 240px;
+        }
+
+        .reserve-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container listing-page">
+
+    <!-- Listing Title -->
+    <h2 class="listing-heading">
+        <%= listing.title %>
+    </h2>
+
+    <!-- Listing Details -->
+    <div class="card listing-card">
+
+        <img
+            src="<%= listing.image.url %>"
+            class="listing-image"
+            alt="listing_image"
+        />
+
+        <div class="card-body">
+
+            <!-- Owner Information -->
+            <p class="owner-text">
+                Hosted by
+                <strong><%= listing.owner.username %></strong>
+            </p>
+
+            <hr>
+
+            <!-- Description -->
+            <p class="listing-description">
+                <%= listing.description %>
+            </p>
+
+            <!-- Price -->
+            <p class="listing-price">
+                &#8377; <%= listing.price.toLocaleString("en-IN") %>
+            </p>
+
+            <!-- Location -->
+            <p class="listing-info">
+                <strong>Location:</strong>
+                <%= listing.location %>
+            </p>
+
+            <p class="listing-info">
+                <strong>Country:</strong>
+                <%= listing.country %>
+            </p>
+
+            <!-- Reserve Button -->
+            <a
+                href="/listings/<%= listing._id %>/reserve"
+                class="btn reserve-btn"
+            >
+                Reserve Now
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Edit and Delete Buttons -->
+    <% if(currUser && listing.owner._id.equals(currUser._id)) { %>
+
+        <div class="owner-actions">
+
+            <a
+                href="/listings/<%= listing._id %>/edit"
+                class="btn btn-dark"
+            >
+                Edit Listing
+            </a>
+
+            <form
+                method="POST"
+                action="/listings/<%= listing._id %>?_method=DELETE"
+            >
+                <button class="btn btn-outline-danger">
+                    Delete Listing
+                </button>
+            </form>
+
+        </div>
+
+    <% } %>
+
+    <!-- Review Section -->
+    <div class="review-section">
+
+        <% if(currUser) { %>
+
+            <h3 class="section-heading">
+                Leave a Review
+            </h3>
+
+            <form
+                action="/listings/<%= listing.id %>/reviews"
+                method="POST"
+                novalidate
+                class="needs-validation review-form"
+            >
+
+                <!-- Rating -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        Rating
+                    </label>
+
+                    <fieldset class="starability-slot">
+
+                        <input
+                            type="radio"
+                            id="no-rate"
+                            class="input-no-rate"
+                            name="review[rating]"
+                            value="1"
+                            checked
+                            aria-label="No rating."
+                        />
+
+                        <input
+                            type="radio"
+                            id="first-rate1"
+                            name="review[rating]"
+                            value="1"
+                        />
+                        <label for="first-rate1" title="Terrible">
+                            1 star
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="first-rate2"
+                            name="review[rating]"
+                            value="2"
+                        />
+                        <label for="first-rate2" title="Not good">
+                            2 stars
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="first-rate3"
+                            name="review[rating]"
+                            value="3"
+                        />
+                        <label for="first-rate3" title="Average">
+                            3 stars
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="first-rate4"
+                            name="review[rating]"
+                            value="4"
+                        />
+                        <label for="first-rate4" title="Very good">
+                            4 stars
+                        </label>
+
+                        <input
+                            type="radio"
+                            id="first-rate5"
+                            name="review[rating]"
+                            value="5"
+                        />
+                        <label for="first-rate5" title="Amazing">
+                            5 stars
+                        </label>
+
+                    </fieldset>
+
+                </div>
+
+                <!-- Comment -->
+                <div class="mb-4">
+
+                    <label for="comment" class="form-label fw-semibold">
+                        Your Comment
+                    </label>
+
+                    <textarea
+                        name="review[comment]"
+                        id="comment"
+                        cols="30"
+                        rows="5"
+                        class="form-control"
+                        placeholder="Share your experience..."
+                        required
+                    ></textarea>
+
+                    <div class="invalid-feedback">
+                        Please write some comment for review.
+                    </div>
+
+                </div>
+
+                <button class="btn btn-dark px-4">
+                    Submit Review
+                </button>
+
+            </form>
+
+        <% } %>
+
+        <!-- All Reviews -->
+        <% if(listing.reviews.length > 0) { %>
+
+            <hr class="my-4">
+
+            <h3 class="section-heading">
+                Guest Reviews
+            </h3>
+
+            <div class="row">
+
+                <% for(review of listing.reviews) { %>
+
+                    <div class="col-md-6 mb-4">
+
+                        <div class="card review-card">
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    @<%= review.author.username %>
+                                </h5>
+
+                                <p
+                                    class="starability-result"
+                                    data-rating="<%= review.rating %>"
+                                ></p>
+
+                                <p class="review-comment">
+                                    <%= review.comment %>
+                                </p>
+
+                                <form
+                                    method="POST"
+                                    action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                >
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        Delete Review
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+    <!-- Map Section -->
+    <div class="map-section">
+
+        <h3 class="section-heading">
+            Where you'll be
+        </h3>
+
+        <div id="map"></div>
+
+    </div>
+
+</div>
+
+<!-- Map JavaScript -->
 <script src="/js/map.js"></script>
