@@ -23,11 +23,19 @@
     </p>
     <p class="card-text"><%= listing.location %></p>
     <p class="card-text"><%= listing.country %></p>
-<a href="/listings/<%= listing._id %>/reserve"
-   class="btn mt-3"
-   style="background-color: red; color: white; border: 1px solid red; padding: 10px 25px; border-radius: 8px; font-weight: 600;">
-    Reserve Now
-</a>
+<style>
+    .reserve-btn:hover {
+        background-color: darkred !important;
+        border-color: darkred !important;
+        color: white !important;
+        transition: 0.3s ease;
+    }
+</style>
+    <a href="/listings/<%= listing._id %>/reserve"
+       class="btn reserve-btn mt-3"
+       style="background-color: red; color: white; border: 1px solid red; padding: 10px 25px; border-radius: 8px; font-weight: 600;">
+        Reserve Now
+    </a>
 </div>
 
 <% if(currUser && listing.owner._id.equals(currUser._id)) { %>
