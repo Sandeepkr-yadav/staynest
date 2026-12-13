@@ -6,8 +6,6 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
-//const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
-
 const dbUrl = process.env.ATLASDB_URL;
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
@@ -90,6 +88,10 @@ async function main() {
 }
 app.get("/", (req, res) => {
     res.redirect("/listings");
+});
+
+app.get("/listings/:id/reserve", (req, res) => {
+    res.render("listings/reserve", { id: req.params.id });
 });
 
 app.all("/{*splat}", (req, res, next) => {
