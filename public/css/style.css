@@ -124,18 +124,3 @@ body{
     height: 400px;
     width: 80vh;
 }
-.reserve-btn {
-    background-color: #FF385C;
-    color: white;
-    border: 1px solid #FF385C;
-    padding: 10px 25px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.reserve-btn:hover {
-    background-color: #e31c5f;
-    border-color: #e31c5f;
-    color: white;
-}
